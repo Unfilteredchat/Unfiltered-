@@ -1,45 +1,79 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unfiltered</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNFILTERED — You're not the only one</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #faf8f4;
-  color: #29251f;
-  text-align: center;
-  padding: 60px 20px;
-}
-h1 { font-size: 38px; letter-spacing: 3px; }
-p { color: #777; }
-input {
-  width: 85%;
-  max-width: 500px;
-  padding: 17px;
-  border: 1px solid #ddd;
-  border-radius: 30px;
-  font-size: 16px;
-}
-button {
-  padding: 15px 25px;
-  border: 0;
-  border-radius: 25px;
-  background: #29251f;
-  color: white;
-  margin: 15px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3eb;color:#30251f;font-family:Georgia,serif}
+header{text-align:center;padding:55px 20px 25px}
+h1{font-size:42px;letter-spacing:5px;margin:0}
+.tag{font-size:17px;margin:12px 0}
+.intro{font-family:Arial,sans-serif;color:#75665d;line-height:1.6;max-width:500px;margin:22px auto}
+.search{display:flex;max-width:600px;margin:25px auto;gap:8px;padding:0 18px}
+input{flex:1;min-width:0;padding:15px;border:1px solid #cbbfb1;border-radius:8px;background:#fff;font-size:16px}
+button{padding:14px 20px;border:0;border-radius:8px;background:#45352c;color:white;font-size:15px}
+main{max-width:720px;margin:20px auto;padding:0 18px}
+h2{font-size:21px;font-weight:normal}
+.item{border-top:1px solid #ded5ca;padding:20px 5px}
+.category{font:12px Arial,sans-serif;color:#96765d;text-transform:uppercase;letter-spacing:1px}
+.question{font-size:21px;margin:9px 0}
+.answer{font:15px/1.7 Arial,sans-serif;color:#62564e}
+small{color:#998b80;font:12px Arial,sans-serif}
+footer{text-align:center;padding:45px 15px;color:#998b80;font:13px Arial,sans-serif}
 </style>
 </head>
 <body>
+<header>
 <h1>UNFILTERED.</h1>
-<h2>You're not the only one.</h2>
-<p>Discover what people around the world think, feel and experience.</p>
-<input type="text" placeholder="Search anything...">
-<br>
-<button>Search</button>
-<p>Love · Life · Faith · Relationships · Human experiences</p>
+<div class="tag">You're not the only one.</div>
+<p class="intro">A place to discover the questions, thoughts and conversations people share about being human.</p>
+<div class="search">
+<input id="search" placeholder="Search anything...">
+<button onclick="find()">Search</button>
+</div>
+</header>
+<main>
+<h2>Explore conversations</h2>
+<div id="results"></div>
+</main>
+<footer>Somewhere, someone feels the same. · UNFILTERED</footer>
+<script>
+const conversations=[
+["Love & relationships","Why is moving on so difficult?","Moving on is difficult because you're not only letting go of a person. You're also letting go of routines, memories, expectations and the future you imagined. Healing takes time, and progress isn't always linear."],
+["Human emotions","Can you feel lonely even around people?","Yes. Loneliness isn't simply about being physically alone. It can happen when you don't feel understood, connected or comfortable being yourself around others."],
+["Life & purpose","What gives life a sense of purpose?","Purpose can come from relationships, meaningful work, curiosity, helping others or small everyday experiences. It doesn't have to be one grand discovery. It can change throughout life."],
+["Faith & spirituality","Why do people question their faith?","People may question faith when facing difficult experiences, encountering new ideas or trying to understand what they believe. Questions can be part of a sincere search for understanding."],
+["Psychology","Why do we compare ourselves to others?","We naturally use other people as reference points. But we usually see their visible successes and compare them with our own private struggles. That comparison rarely tells the whole story."],
+["Human emotions","Why is it hard to explain how you feel?","Sometimes emotions arrive before we have words for them. You might feel several things at once, or not fully understand what triggered them. Writing or talking slowly can help."],
+["Life & purpose","Is it normal to not know what you want in life?","Absolutely. People change, discover new interests and reconsider old plans. Not knowing your direction right now doesn't mean you're falling behind."],
+["Faith & spirituality","Can someone believe and still have doubts?","Yes. Belief and uncertainty can exist together. Many people experience periods of questioning as they learn, reflect and try to understand their faith more deeply."],
+["Family","Why can family relationships be complicated?","Family relationships often carry years of expectations, habits, love and unresolved feelings. Caring about someone doesn't automatically make communication easy."],
+["Psychology","Why do small things sometimes make us so happy?","Small moments can make us feel present and connected: sunlight, a familiar song, a kind message or a peaceful walk. Happiness doesn't always need a big event."]
+];
+function render(items){
+const box=document.getElementById("results");
+box.innerHTML="";
+if(!items.length){box.textContent="No conversations found. Try another search.";return;}
+items.forEach(c=>{
+const el=document.createElement("article");
+el.className="item";
+const cat=document.createElement("div");cat.className="category";cat.textContent=c[0];
+const q=document.createElement("div");q.className="question";q.textContent=c[1];
+const a=document.createElement("p");a.className="answer";a.textContent=c[2];
+const label=document.createElement("small");label.textContent="AI-generated sample conversation";
+el.append(cat,q,a,label);box.append(el);
+});
+}
+function find(){
+const term=document.getElementById("search").value.toLowerCase().trim();
+render(conversations.filter(c=>c.join(" ").toLowerCase().includes(term)));
+}
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")find()});
+render(conversations);
+</script>
 </body>
 </html>
+
