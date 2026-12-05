@@ -88,7 +88,7 @@ el.className="item";
 const cat=document.createElement("div");cat.className="category";cat.textContent=c[0];
 const q=document.createElement("div");q.className="question";q.textContent=c[1];
 const a=document.createElement("p");a.className="answer";a.textContent=c[2];
-const label=document.createElement("small");label.textContent="AI-generated sample conversation";
+const label=document.createElement("small");label.textContent=c[3] || "AI-generated sample conversation";
 el.append(cat,q,a,label);box.append(el);
 });
 }
